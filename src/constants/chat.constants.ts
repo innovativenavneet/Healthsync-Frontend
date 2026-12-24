@@ -1,0 +1,30 @@
+export const CHAT_TEXT = {
+  pageTitle: 'Chat & Patient Messaging',
+  pageSubtitle: 'Communicate with Aide assistant and send emails to patients.',
+  aideGreeting: 'Hi, I’m Aide, your personal assistant.',
+  aideOpenAria: 'Open Aide personal assistant',
+  aidePanelTitle: 'Aide Assistant',
+  aidePanelSubtitle: 'Your intelligent workspace companion',
+  aideInputPlaceholder: 'Ask Aide a question...',
+  aideSendLabel: 'Send',
+  aideDefaultReply:
+    'I can help you navigate appointments, patients, and transcription tools. Use the quick routes above to jump right in.',
+  emailModalTitle: 'Send Email to Patient',
+  emailModalSubtitle: 'GET /api/mail/patients • POST /api/mail',
+  recipientLabel: 'Recipient Patient',
+  loadingPatientsOption: 'Loading patients...',
+  selectPatientOption: 'Select a patient',
+  subjectLabel: 'Subject',
+  defaultSubject: 'Appointment Reminder',
+  messageLabel: 'Message',
+  messagePlaceholder:
+    'Dear John, this is a reminder for your appointment tomorrow.',
+  selectPatientError: 'Please select a patient.',
+  loadMailPatientsError: 'Failed to load patients for email.',
+  sendEmailError: 'Failed to send email.',
+  emailSentNotice: 'Email sent successfully',
+  sendingEmailLabel: 'Sending...',
+  sendEmailButton: 'Send Email',
+  patientEmailRestrictedNote:
+    'Sending patient emails is available only for doctor and admin accounts.',
+} as const

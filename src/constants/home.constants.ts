@@ -1,0 +1,32 @@
+export const HOME_TEXT = {
+  greetingMorning: 'Good Morning,',
+  roleAriaPrefix: 'Signed in role:',
+  startConsultation: 'Start Consultation',
+  summaryMetricsAria: 'Summary metrics',
+  statAppointments: 'Today’s Appointments',
+  statTotalPatients: 'Total Patients',
+  statPendingReviews: 'Pending Reviews',
+  defaultAppointmentsCount: 24,
+  defaultTotalPatientsCount: 348,
+  defaultPendingReviewsCount: 8,
+  viewingAllTasksNotice: 'Viewing all tasks',
+  patientCreatedNotice: 'Patient created successfully',
+  loadPatientsError: 'Unable to load patients.',
+} as const
+
+export const DASHBOARD_TEXT = {
+  title: 'Clinical Dashboard',
+  subtitle: 'Manage patients, communications, and consultation transcriptions.',
+  quickActionsHeading: 'Quick Actions',
+  newPatientTitle: 'Register Patient',
+  newPatientDesc: 'Add a new patient record with address and emergency contact.',
+  sendEmailTitle: 'Patient Messaging',
+  sendEmailDesc: 'Send appointment reminders and updates to registered patients.',
+  transcribeTitle: 'Audio Transcription',
+  transcribeDesc: 'Upload consultation recordings to generate structured notes.',
+  serverStatusHeading: 'Backend Health Status',
+  overviewHeading: 'Workspace Overview',
+  patientsCountLabel: 'Active Patients',
+  transcriptionsCountLabel: 'Saved Transcriptions',
+  pendingCountLabel: 'Pending Reviews',
+} as const

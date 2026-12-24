@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page-bg: #eef3f8;
+  --color-surface: #ffffff;
+  --color-surface-soft: #fefefe;
+  --color-navy: #163760;
+  --color-navy-hover: #1e4678;
+  --color-nav-blue: #0b5385;
+  --color-icon-tint: #ddebfd;
+  --color-pill-bg: #f4faff;
+  --color-border-light: #f0f0f0;
+  --color-border-header: #d3d3d3;
+  --color-border-row: #cfcfcf;
+  --color-text-muted: #5d5d5d;
+  --color-text-subtle: #6a6a6a;
+  --color-danger: #9b2c2c;
+
+  --font-inter: "Inter", sans-serif;
+  --font-open-sans: "Open Sans", sans-serif;
+  --font-albert: "Albert Sans", sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    background-color: var(--color-page-bg);
+    color: #000000;
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply min-h-screen w-full bg-page-bg;
+  }
+
+  .page-container {
+    @apply mx-auto w-full max-w-[1440px] px-6 pt-[18px] pb-[42px] lg:px-[75px];
+  }
+
+  .card-surface {
+    @apply rounded-[12px] border border-border-light bg-surface;
+    filter: drop-shadow(0px 10px 8.5px rgba(13, 31, 74, 0.05));
+  }
+
+  .card-patients {
+    @apply rounded-[12px] border border-border-light bg-surface-soft;
+    filter: drop-shadow(0px 10px 14px rgba(13, 31, 74, 0.1));
+  }
+
+  .card-stat {
+    @apply rounded-[10px] border border-border-light bg-surface;
+    box-shadow: 0px 10px 28px -16px rgba(13, 31, 74, 0.1);
+  }
+
+  .input-field {
+    @apply w-full rounded-[6px] border border-border-row bg-surface-soft px-3 py-2 font-open-sans text-[13px] text-black placeholder:text-text-muted transition-colors focus:border-navy focus:outline-none;
+  }
+
+  .input-field-lg {
+    @apply w-full rounded-[8px] border border-border-row bg-surface-soft px-3.5 py-2.5 font-open-sans text-[14px] text-black placeholder:text-text-muted transition-colors focus:border-navy focus:outline-none;
+  }
+
+  .field-label {
+    @apply flex flex-col gap-1;
+  }
+
+  .field-label-text {
+    @apply font-inter text-[12px] font-medium text-text-muted;
+  }
+
+  .btn-primary {
+    @apply cursor-pointer rounded-[6px] border-0 bg-navy px-4 py-2 font-inter text-[13px] font-medium text-white transition-colors hover:bg-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-nav-blue {
+    @apply cursor-pointer rounded-[6px] border-0 bg-nav-blue px-4 py-2 font-inter text-[13px] font-medium text-white transition-colors hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply cursor-pointer rounded-[6px] border border-border-row bg-surface-soft px-4 py-2 font-inter text-[13px] font-medium text-black transition-colors hover:bg-pill-bg disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline-navy {
+    @apply cursor-pointer rounded-[6px] border border-navy bg-pill-bg px-3 py-2 font-inter text-[13px] font-medium text-navy transition-colors hover:bg-icon-tint disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-danger {
+    @apply cursor-pointer rounded-[6px] border-0 bg-danger px-4 py-2 font-inter text-[13px] font-medium text-white transition-opacity hover:opacity-90;
+  }
+
+  .btn-link {
+    @apply cursor-pointer border-0 bg-transparent p-0 font-inter text-[14px] font-medium whitespace-nowrap text-navy transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy;
+  }
+
+  .badge-role {
+    @apply rounded-full border border-navy/20 bg-icon-tint px-3 py-0.5 font-inter text-[12px] font-semibold text-navy;
+  }
+
+  .alert-error {
+    @apply m-0 rounded-[6px] border border-red-200 bg-red-50 px-3 py-2 font-open-sans text-[13px] text-red-700;
+  }
+
+  .alert-success {
+    @apply m-0 rounded-[6px] border border-emerald-200 bg-emerald-50 px-3 py-2 font-open-sans text-[13px] text-emerald-800;
+  }
+
+  .section-heading {
+    @apply m-0 font-inter text-[20px] font-semibold leading-normal text-black;
+  }
+
+  .subsection-heading {
+    @apply m-0 font-inter text-[14px] font-semibold text-navy;
+  }
+
+  .toast-notice {
+    @apply fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-[6px] bg-navy px-4 py-2 font-inter text-[13px] font-medium text-white shadow-lg;
+  }
+}
+
+.shadow-stat-card {
+  box-shadow: 0px 10px 28px -16px rgba(13, 31, 74, 0.1);
+}
+
+.shadow-soft-card {
+  filter: drop-shadow(0px 10px 8.5px rgba(13, 31, 74, 0.05));
+}
+
+.shadow-patients-card {
+  filter: drop-shadow(0px 10px 14px rgba(13, 31, 74, 0.1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aide-bubble-transition {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+export { AideAssistant } from './view/AideAssistant'
+export { EmailModal } from './view/EmailModal'
+export { EmailFormPanel } from './view/EmailFormPanel'
+export { ChatView } from './view/ChatView'
+export { useEmailController } from './controller/useEmailController'
+export type { ChatMessage } from './model/chat.model'
