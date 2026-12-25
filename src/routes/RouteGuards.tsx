@@ -8,6 +8,7 @@ export function PublicRoute() {
   if (isAuthenticated) {
     return <Navigate to={ROUTE_PATHS.home} replace />
   }
+  //If unauthenticated, <Outlet /> renders the nested login route.
   return <Outlet />
 }
 

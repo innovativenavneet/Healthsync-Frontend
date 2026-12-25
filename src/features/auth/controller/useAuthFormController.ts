@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { AUTH_TEXT } from '../../../constants'
+import { AUTH_TEXT, PASTED_AUTH_TEXT } from '../../../constants'
 import { healthApi } from '../../../shared/api'
 import type { HealthCheckResponse, UserRole } from '../../../shared/types'
 import type { AuthTab } from '../model/auth.model'
@@ -50,6 +50,26 @@ export function useAuthFormController(
     }
   }
 
+  const handleGoogleCredential = async (credential: string) => {
+    const idToken = credential.trim()
+    if (!idToken) {
+      setError(PASTED_AUTH_TEXT.googleNoCredential)
+      return
+    }
+    console.log('[Auth] Google ID token received:', idToken)
+    setError(null)
+    setSubmitting(true)
+    try {
+      await googleLogin({ token: idToken, role }, role)
+      onAuthenticated?.(AUTH_TEXT.googleSignedInSuccess)
+      onSuccessClose?.()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : AUTH_TEXT.authFailedFallback)
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
   const handleCheckHealth = async () => {
     setCheckingHealth(true)
     setHealthError(null)
@@ -84,6 +104,8 @@ export function useAuthFormController(
     setGoogleToken,
     handleTabChange,
     handleSubmit,
+    handleGoogleCredential,
+    setError,
     handleCheckHealth,
   }
 }

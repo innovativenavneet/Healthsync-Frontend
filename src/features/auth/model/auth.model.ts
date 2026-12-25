@@ -2,7 +2,10 @@ import type { AuthUser } from '../../../shared/types'
 
 export type AuthTab = 'login' | 'signup' | 'google'
 
-export function decodeJwtPayload(token: string): AuthUser | null {
+export const SCRIBE_DEMO_TEMPS = [102, 101.2, 100.4, 99.3, 98.6] as const
+
+export function decodeJwtPayload(token?: string): AuthUser | null {
+  if (!token) return null
   try {
     const parts = token.split('.')
     if (parts.length < 2) return null
@@ -28,7 +31,7 @@ export function decodeJwtPayload(token: string): AuthUser | null {
 }
 
 export function mergeAuthUser(
-  token: string,
+  token: string | undefined,
   apiUser?: AuthUser,
   fallback?: Partial<AuthUser>,
 ): AuthUser {

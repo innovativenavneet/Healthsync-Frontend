@@ -5,6 +5,8 @@ export const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE_URL
 ).replace(/\/+$/, '')
 
+const REQUEST_BASE_URL = import.meta.env.DEV ? '' : API_BASE_URL
+
 export class ApiError extends Error {
   status: number
   data?: unknown
@@ -89,9 +91,10 @@ export async function apiRequest<T>(
 
   let response: Response
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
+    response = await fetch(`${REQUEST_BASE_URL}${path}`, {
       method,
       headers,
+      credentials: 'include',
       body:
         body === undefined
           ? undefined

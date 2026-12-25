@@ -21,11 +21,12 @@ export interface LoginPayload {
 
 export interface GoogleLoginPayload {
   token: string
+  role?: UserRole
 }
 
 export interface AuthResponse {
   message: string
-  token: string
+  token?: string
   user?: AuthUser
 }
 

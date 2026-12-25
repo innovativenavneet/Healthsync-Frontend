@@ -46,18 +46,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(() => getStoredToken())
   const [user, setUser] = useState<AuthUser | null>(() => {
     const existing = getStoredToken()
-    if (!existing) return null
     const stored = getStoredJson<AuthUser>(STORAGE_KEYS.user)
-    return mergeAuthUser(existing, stored ?? undefined)
+    if (!existing && !stored) return null
+    return mergeAuthUser(existing ?? undefined, stored ?? undefined)
   })
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false)
 
   const applyAuth = useCallback(
-    (newToken: string, apiUser?: AuthUser, fallback?: Partial<AuthUser>) => {
+    (newToken: string | undefined, apiUser?: AuthUser, fallback?: Partial<AuthUser>) => {
       const merged = mergeAuthUser(newToken, apiUser, fallback)
-      setStoredToken(newToken)
+      if (newToken) {
+        console.log('[Auth] Token generated:', newToken)
+      } else {
+        console.log('[Auth] No token in response body (using HttpOnly cookie session)')
+      }
+      setStoredToken(newToken ?? null)
       setStoredJson(STORAGE_KEYS.user, merged)
-      setToken(newToken)
+      setToken(newToken ?? null)
       setUser(merged)
     },
     [],
@@ -112,7 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       token,
       user,
       role,
-      isAuthenticated: Boolean(token),
+      isAuthenticated: Boolean(token || user),
       isPatientRole,
       isAuthModalOpen,
       openAuthModal: () => setIsAuthModalOpen(true),

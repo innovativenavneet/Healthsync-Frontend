@@ -5,7 +5,9 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '')
   const proxyTarget =
-    env.VITE_PROXY_TARGET || 'https://healthsync-backend-2qcw.onrender.com'
+    env.VITE_PROXY_TARGET ||
+    env.VITE_API_BASE_URL ||
+    'https://healthsync-backend-2qcw.onrender.com'
 
   return {
     plugins: [react(), tailwindcss()],
@@ -14,6 +16,17 @@ export default defineConfig(({ mode }) => {
         '/api': {
           target: proxyTarget,
           changeOrigin: true,
+          cookieDomainRewrite: '',
+          configure: (proxy) => {
+            proxy.on('proxyRes', (proxyRes) => {
+              const cookies = proxyRes.headers['set-cookie']
+              if (cookies) {
+                proxyRes.headers['set-cookie'] = cookies.map((cookie) =>
+                  cookie.replace(/;\s*Secure/gi, ''),
+                )
+              }
+            })
+          },
         },
         '/health': {
           target: proxyTarget,

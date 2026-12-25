@@ -16,7 +16,8 @@ export function HomeView() {
   const ctrl = useHomeController()
 
   return (
-    <div className="page-shell">
+    <div className="page-shell"> 
+    
       <Navbar
         role={ctrl.auth.role}
         onProfileClick={ctrl.auth.openAuthModal}
@@ -110,7 +111,9 @@ export function HomeView() {
       </main>
 
       <AideAssistant />
+
       <HomeModals ctrl={ctrl} />
+      
       <ToastNotice message={ctrl.notice} />
     </div>
   )
