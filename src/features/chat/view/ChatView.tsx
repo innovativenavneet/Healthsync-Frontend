@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { APP_TEXT, CHAT_TEXT, TOAST_DURATION_MS } from '../../../constants'
+import { useNavigate } from 'react-router-dom'
+import { APP_TEXT, CHAT_TEXT, ROUTE_PATHS, TOAST_DURATION_MS } from '../../../constants'
 import { Navbar, ToastNotice } from '../../../shared/components'
 import { AuthModal, useAuth } from '../../auth'
 import { useChatController } from '../controller/useAideController'
@@ -7,7 +8,8 @@ import { useEmailController } from '../controller/useEmailController'
 import { EmailFormPanel } from './EmailFormPanel'
 
 export function ChatView() {
-  const { role, isPatientRole, isAuthModalOpen, openAuthModal, closeAuthModal } =
+  const navigate = useNavigate()
+  const { role, isPatientRole, isAuthModalOpen, closeAuthModal } =
     useAuth()
   const chat = useChatController()
   const [notice, setNotice] = useState<string | null>(null)
@@ -26,7 +28,7 @@ export function ChatView() {
     <div className="page-shell">
       <Navbar
         role={role}
-        onProfileClick={openAuthModal}
+        onProfileClick={() => navigate(ROUTE_PATHS.profile)}
         onNotificationClick={() => showNotice(APP_TEXT.noNewNotifications)}
       />
 
@@ -99,6 +101,7 @@ export function ChatView() {
             ) : (
               <EmailFormPanel
                 patients={email.patients}
+                selectedPatient={email.selectedPatient}
                 patientId={email.patientId}
                 subject={email.subject}
                 message={email.message}

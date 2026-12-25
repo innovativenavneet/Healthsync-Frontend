@@ -32,10 +32,13 @@ export function useCreatePatientController(
       const hasEmergency = Boolean(
         form.emergencyName || form.emergencyPhone || form.emergencyRelationship,
       )
+      const parsedAge = form.age.trim() ? Number(form.age) : undefined
       await patientsApi.create({
         name: form.name.trim(),
         email: form.email.trim(),
+        representativeEmail: form.representativeEmail.trim() || undefined,
         phone: form.phone.trim() || undefined,
+        age: parsedAge !== undefined && !Number.isNaN(parsedAge) ? parsedAge : undefined,
         dateOfBirth: form.dateOfBirth || undefined,
         gender: form.gender,
         address: hasAddress

@@ -4,6 +4,7 @@ import type { MailPatient } from '../../../shared/types'
 
 interface EmailFormPanelProps {
   patients: MailPatient[]
+  selectedPatient?: MailPatient | null
   patientId: string
   subject: string
   message: string
@@ -40,6 +41,15 @@ export function EmailFormPanel(props: EmailFormPanelProps) {
             </option>
           ))}
         </select>
+        {props.selectedPatient?.representativeEmail && (
+          <span className="mt-1 font-open-sans text-[12px] text-text-muted">
+            {CHAT_TEXT.repEmailNotePrefix}{' '}
+            <strong className="text-navy">
+              {props.selectedPatient.representativeEmail}
+            </strong>{' '}
+            • {CHAT_TEXT.repEmailDirectNote}
+          </span>
+        )}
       </label>
 
       <label className="field-label">

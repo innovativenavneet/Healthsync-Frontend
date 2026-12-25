@@ -27,6 +27,7 @@ export function EmailModal({
     >
       <EmailFormPanel
         patients={ctrl.patients}
+        selectedPatient={ctrl.selectedPatient}
         patientId={ctrl.patientId}
         subject={ctrl.subject}
         message={ctrl.message}

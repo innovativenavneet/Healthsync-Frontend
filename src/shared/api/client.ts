@@ -1,9 +1,11 @@
-import { API_ERROR_MESSAGES, DEFAULT_API_BASE_URL } from '../../constants'
+import { API_ERROR_MESSAGES } from '../../constants'
 import { getStoredToken } from './storage'
 
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE_URL
-).replace(/\/+$/, '')
+export const API_BASE_URL = String(
+  import.meta.env.VITE_API_BASE_URL || '',
+)
+  .trim()
+  .replace(/\/+$/, '')
 
 const REQUEST_BASE_URL = import.meta.env.DEV ? '' : API_BASE_URL
 
@@ -36,6 +38,8 @@ function getFriendlyErrorMessage(status: number, serverMessage?: string): string
       return API_ERROR_MESSAGES.forbidden
     case 404:
       return API_ERROR_MESSAGES.notFound
+    case 409:
+      return API_ERROR_MESSAGES.conflict
     case 429:
       return API_ERROR_MESSAGES.tooManyRequests
     case 502:

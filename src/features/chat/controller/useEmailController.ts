@@ -47,6 +47,8 @@ export function useEmailController(
     }
   }, [enabled, initialPatientId])
 
+  const selectedPatient = patients.find((p) => p._id === patientId) || null
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (!patientId) {
@@ -59,7 +61,7 @@ export function useEmailController(
       await mailApi.send({
         patientId,
         subject: subject.trim(),
-        message: message.trim(),
+        text: message.trim(),
       })
       setMessage('')
       onSent?.(CHAT_TEXT.emailSentNotice)
@@ -73,6 +75,7 @@ export function useEmailController(
 
   return {
     patients,
+    selectedPatient,
     patientId,
     subject,
     message,

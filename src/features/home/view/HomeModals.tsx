@@ -56,9 +56,13 @@ export function HomeModals({ ctrl }: HomeModalsProps) {
       <ConsultationTranscribeModal
         open={ctrl.isTranscribeOpen}
         patients={ctrl.patientsCtrl.livePatients || []}
+        consultations={ctrl.consultations}
         initialPatientId={ctrl.transcribePatientId}
         onClose={() => ctrl.setIsTranscribeOpen(false)}
-        onTranscribed={() => void ctrl.loadTranscriptionsCount()}
+        onTranscribed={() => {
+          void ctrl.loadTranscriptionsCount()
+          void ctrl.loadConsultations()
+        }}
       />
     </>
   )

@@ -2,11 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { HOME_TEXT } from '../../../constants'
 import { patientsApi } from '../../../shared/api'
 import type { PatientRecord } from '../../../shared/types'
-import {
-  SAMPLE_RECENT_PATIENTS,
-  mapPatientRecordToItem,
-  type PatientItem,
-} from '../model/patient.model'
+import { mapPatientRecordToItem, type PatientItem } from '../model/patient.model'
 
 export function usePatientsController(
   enabled: boolean,
@@ -37,11 +33,8 @@ export function usePatientsController(
   }, [loadPatients])
 
   const patientItems = useMemo<PatientItem[]>(() => {
-    if (livePatients && livePatients.length > 0) {
-      return livePatients.map(mapPatientRecordToItem)
-    }
-    if (livePatients && livePatients.length === 0) return []
-    return SAMPLE_RECENT_PATIENTS
+    if (!livePatients || livePatients.length === 0) return []
+    return livePatients.map(mapPatientRecordToItem)
   }, [livePatients])
 
   const filteredPatients = useMemo(() => {

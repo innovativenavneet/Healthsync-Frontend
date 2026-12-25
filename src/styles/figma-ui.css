@@ -1,0 +1,63 @@
+@reference "./global.css";
+
+@layer components {
+  .hs-eyebrow {
+    @apply m-0 font-inter text-[11px] font-semibold tracking-[0.14em] uppercase text-[#57637d];
+  }
+
+  .hs-page-title {
+    @apply m-0 font-inter text-[28px] font-bold tracking-[-0.02em] text-[#001540];
+  }
+
+  .hs-pill-scheduled {
+    @apply inline-flex items-center rounded-[6px] bg-[#e8f1fb] px-2.5 py-1 font-inter text-[12px] font-semibold text-[#3b77c4];
+  }
+
+  .hs-pill-active {
+    @apply inline-flex items-center rounded-[6px] bg-[#ebfbe8] px-2.5 py-1 font-inter text-[12px] font-semibold text-[#309e21];
+  }
+
+  .hs-pill-warning {
+    @apply inline-flex items-center rounded-[6px] bg-[#ffebc7] px-2.5 py-1 font-inter text-[12px] font-semibold text-[#bf7c00];
+  }
+
+  .hs-pill-danger {
+    @apply inline-flex items-center rounded-[6px] bg-[#fbe8e8] px-2.5 py-1 font-inter text-[12px] font-semibold text-[#bf2727];
+  }
+
+  .hs-pill-neutral {
+    @apply inline-flex items-center rounded-[6px] bg-[#eeeff5] px-2.5 py-1 font-inter text-[12px] font-medium text-[#57637d];
+  }
+
+  .hs-btn-start {
+    @apply cursor-pointer rounded-[6px] border-0 bg-[#2c916f] px-3.5 py-1.5 font-inter text-[12px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .hs-btn-view {
+    @apply cursor-pointer rounded-[6px] border border-[#c5d4e2] bg-white px-3 py-1.5 font-inter text-[12px] font-medium text-[#001540] transition-colors hover:bg-[#e8f1fb];
+  }
+
+  .hs-icon-circle {
+    @apply flex size-[48px] cursor-pointer items-center justify-center rounded-full border border-border-light bg-white text-[#0b5385] shadow-md transition-transform hover:-translate-y-0.5 hover:bg-[#f4faff] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .hs-table-head {
+    @apply px-3 py-3 text-left font-inter text-[11px] font-semibold tracking-[0.06em] uppercase text-[#767c9f];
+  }
+
+  .hs-table-cell {
+    @apply border-t border-[#eaeaea] px-3 py-3.5 font-inter text-[13px] text-[#2a2a2a] align-middle;
+  }
+
+  .hs-schedule-blue {
+    @apply rounded-[6px] border border-[#c5d4e2] bg-[#e0e8f2] px-3 py-2 text-center font-inter text-[12px] font-semibold text-[#003797];
+  }
+
+  .hs-schedule-green {
+    @apply rounded-[6px] border border-[#b9dfc0] bg-[#e0f2e2] px-3 py-2 text-center font-inter text-[12px] font-semibold text-[#008412];
+  }
+
+  .hs-schedule-red {
+    @apply rounded-[6px] border border-[#ebd0d0] bg-[#f2e0e0] px-3 py-2 text-center font-inter text-[12px] font-semibold text-[#970000];
+  }
+}

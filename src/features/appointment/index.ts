@@ -3,4 +3,9 @@ export { TasksCard } from './view/TasksCard'
 export { ConsultationTranscribeModal } from './view/ConsultationTranscribeModal'
 export { AppointmentView } from './view/AppointmentView'
 export { useTasksController } from './controller/useTasksController'
-export { INITIAL_TASKS, type TaskItem } from './model/appointment.model'
+export {
+  countTodayConsultations,
+  getUpcomingConsultations,
+  mapConsultationsToTasks,
+  type TaskItem,
+} from './model/appointment.model'

@@ -17,14 +17,15 @@ export function usePatientDetailController(
   const [editName, setEditName] = useState('')
   const [editPhone, setEditPhone] = useState('')
   const [editEmail, setEditEmail] = useState('')
+  const [editRepEmail, setEditRepEmail] = useState('')
+  const [editStatus, setEditStatus] = useState('active')
   const [savingUpdate, setSavingUpdate] = useState(false)
 
   const [condition, setCondition] = useState('')
   const [diagnosis, setDiagnosis] = useState('')
   const [treatment, setTreatment] = useState('')
-  const [historyDate, setHistoryDate] = useState(() =>
-    new Date().toISOString().slice(0, 16),
-  )
+  const [prescription, setPrescription] = useState('')
+  const [historyDate, setHistoryDate] = useState(() => new Date().toISOString().slice(0, 16))
   const [savingHistory, setSavingHistory] = useState(false)
 
   const syncFields = (data: PatientRecord) => {
@@ -32,6 +33,8 @@ export function usePatientDetailController(
     setEditName(data.name || '')
     setEditPhone(data.phone || '')
     setEditEmail(data.email || '')
+    setEditRepEmail(data.representativeEmail || '')
+    setEditStatus(data.status || 'active')
   }
 
   useEffect(() => {
@@ -44,20 +47,13 @@ export function usePatientDetailController(
 
     patientsApi
       .getById(patientId)
-      .then((data) => {
-        if (active) syncFields(data)
-      })
+      .then((data) => { if (active) syncFields(data) })
       .catch((err) => {
-        if (!active) return
-        setError(err instanceof Error ? err.message : PATIENT_TEXT.detailLoadError)
+        if (active) setError(err instanceof Error ? err.message : PATIENT_TEXT.detailLoadError)
       })
-      .finally(() => {
-        if (active) setLoading(false)
-      })
+      .finally(() => { if (active) setLoading(false) })
 
-    return () => {
-      active = false
-    }
+    return () => { active = false }
   }, [open, patientId, initialPatient])
 
   const handleUpdate = async (e: FormEvent) => {
@@ -71,6 +67,8 @@ export function usePatientDetailController(
         name: editName.trim(),
         phone: editPhone.trim() || undefined,
         email: editEmail.trim() || undefined,
+        representativeEmail: editRepEmail.trim() || undefined,
+        status: editStatus,
       })
       syncFields(await patientsApi.getById(patientId))
       setNotice(PATIENT_TEXT.updateSuccess)
@@ -89,18 +87,18 @@ export function usePatientDetailController(
     setError(null)
     setNotice(null)
     try {
-      const isoDate = historyDate
-        ? new Date(historyDate).toISOString()
-        : new Date().toISOString()
+      const isoDate = historyDate ? new Date(historyDate).toISOString() : undefined
       await patientsApi.addMedicalHistory(patientId, {
         condition: condition.trim(),
         diagnosis: diagnosis.trim(),
-        treatment: treatment.trim(),
+        treatment: treatment.trim() || undefined,
+        prescription: prescription.trim() || undefined,
         date: isoDate,
       })
       setCondition('')
       setDiagnosis('')
       setTreatment('')
+      setPrescription('')
       syncFields(await patientsApi.getById(patientId))
       setNotice(PATIENT_TEXT.addHistorySuccess)
       onUpdated()
@@ -112,27 +110,11 @@ export function usePatientDetailController(
   }
 
   return {
-    patient,
-    loading,
-    error,
-    notice,
-    editName,
-    editPhone,
-    editEmail,
-    savingUpdate,
-    condition,
-    diagnosis,
-    treatment,
-    historyDate,
-    savingHistory,
-    setEditName,
-    setEditPhone,
-    setEditEmail,
-    setCondition,
-    setDiagnosis,
-    setTreatment,
-    setHistoryDate,
-    handleUpdate,
-    handleAddHistory,
+    patient, loading, error, notice,
+    editName, editPhone, editEmail, editRepEmail, editStatus, savingUpdate,
+    condition, diagnosis, treatment, prescription, historyDate, savingHistory,
+    setEditName, setEditPhone, setEditEmail, setEditRepEmail, setEditStatus,
+    setCondition, setDiagnosis, setTreatment, setPrescription, setHistoryDate,
+    handleUpdate, handleAddHistory,
   }
 }

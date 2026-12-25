@@ -1,9 +1,14 @@
 export { RecentPatientsCard } from './view/RecentPatientsCard'
 export { CreatePatientModal } from './view/CreatePatientModal'
 export { PatientDetailModal } from './view/PatientDetailModal'
+export { MyPatientRecordCard } from './view/MyPatientRecordCard'
 export { usePatientsController } from './controller/usePatientsController'
+export { useMyPatientRecordController } from './controller/useMyPatientRecordController'
 export {
-  SAMPLE_RECENT_PATIENTS,
   mapPatientRecordToItem,
+  computePatientAge,
+  formatPatientDate,
+  getPatientInitials,
+  getPatientStatusClass,
   type PatientItem,
 } from './model/patient.model'

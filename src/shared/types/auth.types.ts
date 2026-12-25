@@ -5,6 +5,8 @@ export interface AuthUser {
   name?: string
   email?: string
   role?: UserRole | string
+  isEmailVerified?: boolean
+  emailVerified?: boolean
 }
 
 export interface SignupPayload {
@@ -24,10 +26,15 @@ export interface GoogleLoginPayload {
   role?: UserRole
 }
 
+export interface VerifyEmailPayload {
+  token: string
+}
+
 export interface AuthResponse {
   message: string
   token?: string
   user?: AuthUser
+  verificationRequired?: boolean
 }
 
 export interface GenericApiResponse {

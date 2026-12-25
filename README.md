@@ -74,30 +74,6 @@ npm install
 ```
 
 or, if Yarn is installed:
-
-```powershell
-yarn install
-```
-
-## Environment Configuration
-
-The repository includes a `.env` file for the backend API base URL:
-
-```env
-VITE_API_BASE_URL=https://healthsync-backend-2qcw.onrender.com
-```
-
-For local development, the Vite server can proxy `/api` and `/health` requests. The proxy target is configured through `VITE_PROXY_TARGET` or defaults to the backend URL above.
-
-Example local override:
-
-```env
-VITE_API_BASE_URL=http://localhost:5173
-VITE_PROXY_TARGET=https://healthsync-backend-2qcw.onrender.com
-```
-
-When `VITE_API_BASE_URL` is a remote URL, requests go directly to that URL. When it is the Vite origin, `/api` and `/health` can be handled through the development proxy. Restart the dev server after changing environment variables.
-
 ## Run the Development Server
 
 ```powershell

@@ -1,19 +1,20 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import calendarIcon from '../../../assets/calendar.svg'
 import peopleIcon from '../../../assets/people.svg'
 import pendingReviewsIcon from '../../../assets/pending-reviews.svg'
-import { APP_TEXT, DASHBOARD_TEXT } from '../../../constants'
-import { Navbar, StatCard, ToastNotice } from '../../../shared/components'
+import { APP_TEXT, DASHBOARD_OVERVIEW_TEXT, DASHBOARD_TEXT, ROUTE_PATHS } from '../../../constants'
+import { Navbar, ToastNotice } from '../../../shared/components'
 import { useAuth } from '../../auth'
+import { AideAssistant } from '../../chat'
 import { useDashboardController } from '../controller/useDashboardController'
-import {
-  DASHBOARD_ACTIONS,
-  type DashboardActionKey,
-} from '../model/dashboard.model'
+import { DASHBOARD_ACTIONS, type DashboardActionKey } from '../model/dashboard.model'
 import { DashboardModals } from './DashboardModals'
+import { DashboardScheduleCard } from './DashboardScheduleCard'
 
 export function DashboardView() {
-  const { role, isAuthModalOpen, openAuthModal, closeAuthModal } = useAuth()
+  const navigate = useNavigate()
+  const { role, isAuthModalOpen, closeAuthModal } = useAuth()
   const ctrl = useDashboardController()
   const [isCreatePatientOpen, setIsCreatePatientOpen] = useState(false)
   const [isEmailOpen, setIsEmailOpen] = useState(false)
@@ -25,62 +26,53 @@ export function DashboardView() {
     if (key === 'transcribe') setIsTranscribeOpen(true)
   }
 
+  const kpis = [
+    { label: DASHBOARD_OVERVIEW_TEXT.totalPatientsLabel, value: ctrl.patients.length, pill: DASHBOARD_OVERVIEW_TEXT.totalPatientsTrend, pillClass: 'hs-pill-scheduled', icon: peopleIcon, bg: 'bg-[#e6f5ff]' },
+    { label: DASHBOARD_OVERVIEW_TEXT.appointmentsTodayLabel, value: ctrl.activeCount, pill: DASHBOARD_OVERVIEW_TEXT.appointmentsTodayTrend, pillClass: 'hs-pill-active', icon: calendarIcon, bg: 'bg-[#e0f2e2]' },
+    { label: DASHBOARD_OVERVIEW_TEXT.completedVisitsLabel, value: ctrl.completedCount, pill: DASHBOARD_OVERVIEW_TEXT.completedVisitsTrend, pillClass: 'hs-pill-warning', icon: calendarIcon, bg: 'bg-[#fff6e6]' },
+    { label: DASHBOARD_OVERVIEW_TEXT.pendingCasesLabel, value: ctrl.transcriptionsCount, pill: DASHBOARD_OVERVIEW_TEXT.pendingCasesTrend, pillClass: 'hs-pill-danger', icon: pendingReviewsIcon, bg: 'bg-[#ffe2e2]' },
+  ]
+
   return (
     <div className="page-shell">
       <Navbar
         role={role}
-        onProfileClick={openAuthModal}
+        onProfileClick={() => navigate(ROUTE_PATHS.profile)}
         onNotificationClick={() => ctrl.showNotice(APP_TEXT.noNewNotifications)}
       />
 
-      <main className="page-container">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <main className="page-container flex flex-col gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="m-0 font-inter text-[24px] font-bold text-navy">
-              {DASHBOARD_TEXT.title}
-            </h1>
-            <p className="mt-1 mb-0 font-open-sans text-[14px] text-text-muted">
-              {DASHBOARD_TEXT.subtitle}
-            </p>
+            <p className="hs-eyebrow">{DASHBOARD_OVERVIEW_TEXT.eyebrow}</p>
+            <h1 className="hs-page-title mt-1">{DASHBOARD_OVERVIEW_TEXT.heading}</h1>
           </div>
-          <button
-            type="button"
-            onClick={() => void ctrl.refreshData()}
-            className="btn-outline-navy"
-          >
+          <button type="button" onClick={() => void ctrl.refreshData()} className="btn-outline-navy">
             {APP_TEXT.refreshLabel}
           </button>
         </div>
 
-        <section
-          aria-label={DASHBOARD_TEXT.overviewHeading}
-          className="grid grid-cols-1 gap-[24px] md:grid-cols-3"
-        >
-          <StatCard
-            label={DASHBOARD_TEXT.patientsCountLabel}
-            value={ctrl.patients.length}
-            iconSrc={peopleIcon}
-            iconWidth={30}
-            iconHeight={30}
-          />
-          <StatCard
-            label={DASHBOARD_TEXT.transcriptionsCountLabel}
-            value={ctrl.transcriptionsCount}
-            iconSrc={calendarIcon}
-            iconWidth={27}
-            iconHeight={27}
-          />
-          <StatCard
-            label={DASHBOARD_TEXT.pendingCountLabel}
-            value={ctrl.pendingCount}
-            iconSrc={pendingReviewsIcon}
-            iconWidth={30}
-            iconHeight={30}
-          />
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {kpis.map((kpi) => (
+            <div key={kpi.label} className="card-surface flex items-start justify-between p-5">
+              <div>
+                <p className="m-0 font-inter text-[11px] font-bold tracking-[0.06em] text-[#4b4b4b]">{kpi.label}</p>
+                <p className="mt-1.5 mb-2.5 font-inter text-[28px] font-bold text-[#001540]">
+                  {String(kpi.value).padStart(2, '0')}
+                </p>
+                <span className={`${kpi.pillClass} text-[10px] tracking-[0.05em]`}>{kpi.pill}</span>
+              </div>
+              <div className={`flex size-10 shrink-0 items-center justify-center rounded-[8px] ${kpi.bg}`}>
+                <img src={kpi.icon} alt="" width={22} height={22} />
+              </div>
+            </div>
+          ))}
         </section>
 
-        <section className="mt-6">
-          <h2 className="section-heading mb-4">{DASHBOARD_TEXT.quickActionsHeading}</h2>
+        <DashboardScheduleCard consultations={ctrl.consultations} />
+
+        <section>
+          <h2 className="section-heading mb-3">{DASHBOARD_TEXT.quickActionsHeading}</h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {DASHBOARD_ACTIONS.map((action) => (
               <button
@@ -90,31 +82,20 @@ export function DashboardView() {
                 className="card-surface cursor-pointer p-5 text-left transition-transform hover:-translate-y-0.5"
               >
                 <h3 className="subsection-heading">{action.title}</h3>
-                <p className="mt-1.5 mb-0 font-open-sans text-[13px] text-text-muted">
-                  {action.description}
-                </p>
+                <p className="mt-1.5 mb-0 font-open-sans text-[13px] text-text-muted">{action.description}</p>
               </button>
             ))}
           </div>
         </section>
 
-        <section className="card-surface mt-6 p-5">
+        <section className="card-surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="section-heading">{DASHBOARD_TEXT.serverStatusHeading}</h2>
-            <button
-              type="button"
-              onClick={() => void ctrl.checkHealth()}
-              disabled={ctrl.checkingHealth}
-              className="btn-secondary text-navy"
-            >
+            <button type="button" onClick={() => void ctrl.checkHealth()} disabled={ctrl.checkingHealth} className="btn-secondary text-navy">
               {ctrl.checkingHealth ? APP_TEXT.checkingLabel : APP_TEXT.checkHealthLabel}
             </button>
           </div>
-          {ctrl.health && (
-            <p className="alert-success mt-3">
-              {ctrl.health.status}: {ctrl.health.message}
-            </p>
-          )}
+          {ctrl.health && <p className="alert-success mt-3">{ctrl.health.status}: {ctrl.health.message}</p>}
           {ctrl.healthError && <p className="alert-error mt-3">{ctrl.healthError}</p>}
         </section>
       </main>
@@ -135,6 +116,7 @@ export function DashboardView() {
         onNotice={ctrl.showNotice}
         onRefresh={ctrl.refreshData}
       />
+      <AideAssistant />
       <ToastNotice message={ctrl.notice} />
     </div>
   )

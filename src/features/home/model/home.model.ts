@@ -1,5 +1,5 @@
-import { APP_TEXT } from '../../../constants'
-import type { AuthUser } from '../../../shared/types'
+import { APP_TEXT, HOME_TEXT } from '../../../constants'
+import type { AuthUser, TranscriptionRecord } from '../../../shared/types'
 
 export function formatGreetingName(user: AuthUser | null, role: string | null): string {
   const raw =
@@ -17,4 +17,14 @@ export function formatRoleLabel(role: string | null): string {
   return normalized
     ? normalized.charAt(0).toUpperCase() + normalized.slice(1)
     : APP_TEXT.defaultUserName
+}
+
+export function formatMetricValue(value: number | null): number | string {
+  return value === null ? HOME_TEXT.metricUnavailable : value
+}
+
+export function countPendingTranscriptions(list: TranscriptionRecord[]): number {
+  return list.filter(
+    (item) => (item.status || 'completed').toLowerCase() !== 'completed',
+  ).length
 }
