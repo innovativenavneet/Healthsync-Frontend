@@ -16,8 +16,8 @@ export function HomeView() {
   const ctrl = useHomeController()
 
   return (
-    <div className="page-shell"> 
-    
+    <div className="page-shell">
+
       <Navbar
         role={ctrl.auth.role}
         onProfileClick={() => navigate(ROUTE_PATHS.profile)}
@@ -41,12 +41,6 @@ export function HomeView() {
               <span className="font-normal">{HOME_TEXT.greetingMorning}</span>{' '}
               <span className="font-bold">{ctrl.greetingName}!</span>
             </h1>
-            <span
-              className="badge-role"
-              aria-label={`${HOME_TEXT.roleAriaPrefix} ${ctrl.roleLabel}`}
-            >
-              {ctrl.roleLabel}
-            </span>
           </div>
 
           <button
@@ -128,7 +122,7 @@ export function HomeView() {
       <AideAssistant />
 
       <HomeModals ctrl={ctrl} />
-      
+
       <ToastNotice message={ctrl.notice} />
     </div>
   )
