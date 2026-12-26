@@ -1,4 +1,5 @@
 import { APP_TEXT, APPOINTMENT_TEXT } from '../../../constants'
+import { CardShimmer } from '../../../shared/components'
 import type { TaskItem } from '../model/appointment.model'
 
 interface TasksCardProps {
@@ -29,9 +30,7 @@ export function TasksCard({
       </div>
 
       {loading && tasks.length === 0 ? (
-        <p className="py-10 text-center font-open-sans text-[14px] text-text-muted">
-          {APPOINTMENT_TEXT.loadingConsultationsText}
-        </p>
+        <CardShimmer lines={3} />
       ) : tasks.length === 0 ? (
         <p className="py-10 text-center font-open-sans text-[14px] text-text-muted">
           {APPOINTMENT_TEXT.todaysTasksEmptyText}

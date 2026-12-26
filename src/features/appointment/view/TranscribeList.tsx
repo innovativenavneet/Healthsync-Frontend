@@ -1,4 +1,5 @@
 import { APP_TEXT, APPOINTMENT_TEXT } from '../../../constants'
+import { CardShimmer } from '../../../shared/components'
 import type { TranscriptionRecord } from '../../../shared/types'
 
 interface TranscribeListProps {
@@ -48,9 +49,7 @@ export function TranscribeList({
       )}
 
       {loading && transcriptions.length === 0 ? (
-        <p className="py-4 text-center font-open-sans text-[13px] text-text-muted">
-          {APPOINTMENT_TEXT.loadingTranscriptions}
-        </p>
+        <CardShimmer lines={3} />
       ) : transcriptions.length === 0 ? (
         <p className="rounded-[6px] border border-border-light bg-surface-soft py-6 text-center font-open-sans text-[13px] text-text-muted">
           {APPOINTMENT_TEXT.emptyTranscriptions}

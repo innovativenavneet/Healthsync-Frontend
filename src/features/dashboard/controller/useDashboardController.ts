@@ -21,6 +21,7 @@ export function useDashboardController() {
   const [health, setHealth] = useState<HealthCheckResponse | null>(null)
   const [healthError, setHealthError] = useState<string | null>(null)
   const [checkingHealth, setCheckingHealth] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [notice, setNotice] = useState<string | null>(null)
 
   const showNotice = useCallback((message: string) => {
@@ -32,6 +33,7 @@ export function useDashboardController() {
   }, [])
 
   const refreshData = useCallback(async () => {
+    setLoading(true)
     try {
       const [patientsRes, transcribeRes, consultRes] = await Promise.all([
         patientsApi.getAll(),
@@ -43,6 +45,8 @@ export function useDashboardController() {
       setConsultations(consultRes.consultations || [])
     } catch (err) {
       showNotice(err instanceof Error ? err.message : AUTH_TEXT.healthCheckFailedFallback)
+    } finally {
+      setLoading(false)
     }
   }, [showNotice])
 
@@ -82,6 +86,7 @@ export function useDashboardController() {
     health,
     healthError,
     checkingHealth,
+    loading,
     notice,
     showNotice,
     refreshData,

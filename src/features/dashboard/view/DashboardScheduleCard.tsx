@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { DASHBOARD_OVERVIEW_TEXT, ROUTE_PATHS } from '../../../constants'
+import { CardShimmer } from '../../../shared/components'
 import type { ConsultationRecord } from '../../../shared/types'
 import { getConsultationPatient, isConsultationCompleted } from '../../consultation'
 import {
@@ -11,9 +12,10 @@ import {
 
 interface DashboardScheduleCardProps {
   consultations: ConsultationRecord[]
+  loading?: boolean
 }
 
-export function DashboardScheduleCard({ consultations }: DashboardScheduleCardProps) {
+export function DashboardScheduleCard({ consultations, loading = false }: DashboardScheduleCardProps) {
   const navigate = useNavigate()
   const [weekOffset, setWeekOffset] = useState(0)
 
@@ -81,7 +83,9 @@ export function DashboardScheduleCard({ consultations }: DashboardScheduleCardPr
         </div>
       </div>
 
-      {totalInWeek === 0 ? (
+      {loading ? (
+        <CardShimmer lines={5} />
+      ) : totalInWeek === 0 ? (
         <p className="m-0 rounded-[8px] border border-border-light bg-surface-soft py-10 text-center font-open-sans text-[14px] text-text-muted">
           {DASHBOARD_OVERVIEW_TEXT.scheduleEmptyWeek}
         </p>

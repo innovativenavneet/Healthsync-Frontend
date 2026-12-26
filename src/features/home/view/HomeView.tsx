@@ -69,6 +69,7 @@ export function HomeView() {
             iconSrc={calendarIcon}
             iconWidth={27}
             iconHeight={27}
+            loading={ctrl.consultationsLoading}
             onClick={() => navigate(ROUTE_PATHS.appointments)}
           />
           <StatCard
@@ -77,6 +78,7 @@ export function HomeView() {
             iconSrc={peopleIcon}
             iconWidth={30}
             iconHeight={30}
+            loading={ctrl.patientsCtrl.loading}
             onClick={() =>
               ctrl.requireDoctorOrAdmin(() => ctrl.setIsCreatePatientOpen(true))
             }
@@ -87,6 +89,7 @@ export function HomeView() {
             iconSrc={pendingReviewsIcon}
             iconWidth={30}
             iconHeight={30}
+            loading={ctrl.pendingReviewsLoading}
             onClick={() => ctrl.openTranscribeModal(null)}
           />
         </section>

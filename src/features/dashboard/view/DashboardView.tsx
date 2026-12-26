@@ -4,7 +4,7 @@ import calendarIcon from '../../../assets/calendar.svg'
 import peopleIcon from '../../../assets/people.svg'
 import pendingReviewsIcon from '../../../assets/pending-reviews.svg'
 import { APP_TEXT, DASHBOARD_OVERVIEW_TEXT, DASHBOARD_TEXT, ROUTE_PATHS } from '../../../constants'
-import { Navbar, ToastNotice } from '../../../shared/components'
+import { LoadingDots, Navbar, Shimmer, ToastNotice } from '../../../shared/components'
 import { useAuth } from '../../auth'
 import { AideAssistant } from '../../chat'
 import { useDashboardController } from '../controller/useDashboardController'
@@ -56,20 +56,30 @@ export function DashboardView() {
           {kpis.map((kpi) => (
             <div key={kpi.label} className="card-surface flex items-start justify-between p-5">
               <div>
-                <p className="m-0 font-inter text-[11px] font-bold tracking-[0.06em] text-[#4b4b4b]">{kpi.label}</p>
+                {ctrl.loading
+                  ? <Shimmer className="h-3 w-28" />
+                  : <p className="m-0 font-inter text-[11px] font-bold tracking-[0.06em] text-[#4b4b4b]">{kpi.label}</p>}
                 <p className="mt-1.5 mb-2.5 font-inter text-[28px] font-bold text-[#001540]">
-                  {String(kpi.value).padStart(2, '0')}
+                  {ctrl.loading
+                    ? <LoadingDots label={kpi.label} />
+                    : String(kpi.value).padStart(2, '0')}
                 </p>
-                <span className={`${kpi.pillClass} text-[10px] tracking-[0.05em]`}>{kpi.pill}</span>
+                {ctrl.loading
+                  ? <Shimmer className="h-4 w-20" />
+                  : <span className={`${kpi.pillClass} text-[10px] tracking-[0.05em]`}>{kpi.pill}</span>}
               </div>
-              <div className={`flex size-10 shrink-0 items-center justify-center rounded-[8px] ${kpi.bg}`}>
-                <img src={kpi.icon} alt="" width={22} height={22} />
-              </div>
+              {ctrl.loading
+                ? <Shimmer className="size-10 rounded-[8px]" />
+                : (
+                  <div className={`flex size-10 shrink-0 items-center justify-center rounded-[8px] ${kpi.bg}`}>
+                    <img src={kpi.icon} alt="" width={22} height={22} />
+                  </div>
+                )}
             </div>
           ))}
         </section>
 
-        <DashboardScheduleCard consultations={ctrl.consultations} />
+        <DashboardScheduleCard consultations={ctrl.consultations} loading={ctrl.loading} />
 
         <section>
           <h2 className="section-heading mb-3">{DASHBOARD_TEXT.quickActionsHeading}</h2>

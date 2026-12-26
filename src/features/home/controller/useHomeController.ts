@@ -27,6 +27,7 @@ export function useHomeController() {
   const auth = useAuth()
   const [notice, setNotice] = useState<string | null>(null)
   const [pendingReviewsCount, setPendingReviewsCount] = useState<number | null>(null)
+  const [pendingReviewsLoading, setPendingReviewsLoading] = useState(false)
   const [isCreatePatientOpen, setIsCreatePatientOpen] = useState(false)
   const [selectedPatient, setSelectedPatient] = useState<PatientRecord | null>(null)
   const [isEmailOpen, setIsEmailOpen] = useState(false)
@@ -64,11 +65,14 @@ export function useHomeController() {
 
   const loadTranscriptionsCount = useCallback(async () => {
     if (!auth.isAuthenticated) { setPendingReviewsCount(null); return }
+    setPendingReviewsLoading(true)
     try {
       const res = await transcribeApi.getAll()
       setPendingReviewsCount(countPendingTranscriptions(res.transcriptions || []))
     } catch {
       setPendingReviewsCount(null)
+    } finally {
+      setPendingReviewsLoading(false)
     }
   }, [auth.isAuthenticated])
 
@@ -128,6 +132,7 @@ export function useHomeController() {
       patientsCtrl.livePatients !== null ? patientsCtrl.livePatients.length : null,
     ),
     pendingReviewsValue: formatMetricValue(pendingReviewsCount),
+    pendingReviewsLoading,
     isCreatePatientOpen, setIsCreatePatientOpen,
     selectedPatient, setSelectedPatient,
     isEmailOpen, setIsEmailOpen, emailPatientId,

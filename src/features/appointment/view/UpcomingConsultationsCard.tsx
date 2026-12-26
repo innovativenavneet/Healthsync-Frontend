@@ -1,5 +1,6 @@
 import consultationsIllustration from '../../../assets/consultations-illustration.png'
 import { APPOINTMENT_TEXT } from '../../../constants'
+import { CardShimmer } from '../../../shared/components'
 import type { ConsultationRecord } from '../../../shared/types'
 import { getConsultationPatient, isConsultationCompleted } from '../../consultation'
 import { formatConsultationTime, getConsultationTimestamp } from '../model/appointment.model'
@@ -25,9 +26,7 @@ export function UpcomingConsultationsCard({
       </h2>
 
       {loading && consultations.length === 0 ? (
-        <p className="py-10 text-center font-open-sans text-[14px] text-text-muted">
-          {APPOINTMENT_TEXT.loadingConsultationsText}
-        </p>
+        <CardShimmer lines={3} />
       ) : consultations.length === 0 ? (
         <div className="relative flex flex-1 flex-col items-center justify-end pb-1">
           <div className="pointer-events-none h-[142px] w-[220px]">

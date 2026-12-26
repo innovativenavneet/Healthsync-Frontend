@@ -1,4 +1,5 @@
 import chevronRight from '../../assets/chevron-right.svg'
+import { LoadingDots } from './LoadingDots'
 
 interface StatCardProps {
   label: string
@@ -7,6 +8,7 @@ interface StatCardProps {
   iconWidth: number
   iconHeight: number
   onClick?: () => void
+  loading?: boolean
 }
 
 export function StatCard({
@@ -16,6 +18,7 @@ export function StatCard({
   iconWidth,
   iconHeight,
   onClick,
+  loading = false,
 }: StatCardProps) {
   return (
     <button
@@ -38,7 +41,7 @@ export function StatCard({
             {label}
           </span>
           <span className="mt-[4px] font-inter text-[22px] font-semibold text-black">
-            {value}
+            {loading ? <LoadingDots label={label} /> : value}
           </span>
         </div>
       </div>

@@ -2,6 +2,7 @@ import avatarCircle from '../../../assets/avatar-circle.svg'
 import patientAvatar from '../../../assets/patient-avatar.png'
 import searchFilterIcons from '../../../assets/search-filter-icons.svg'
 import { APP_TEXT, PATIENT_TEXT } from '../../../constants'
+import { CardShimmer } from '../../../shared/components'
 import type { PatientItem } from '../model/patient.model'
 
 interface RecentPatientsCardProps {
@@ -55,9 +56,7 @@ export function RecentPatientsCard({
 
       <ul className="m-0 flex list-none flex-col gap-[21px] p-0">
         {loading ? (
-          <li className="py-10 text-center font-open-sans text-[14px] text-text-muted">
-            {PATIENT_TEXT.loadingPatients}
-          </li>
+          <li><CardShimmer lines={5} /></li>
         ) : patients.length === 0 ? (
           <li className="py-10 text-center font-open-sans text-[14px] text-text-muted">
             {PATIENT_TEXT.emptyPatients}

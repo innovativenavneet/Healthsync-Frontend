@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { APP_TEXT, CONSULTATION_TEXT, ROUTE_PATHS } from '../../../constants'
-import { Navbar, ToastNotice } from '../../../shared/components'
+import { CardShimmer, Navbar, ToastNotice } from '../../../shared/components'
 import { useAuth } from '../../auth'
 import { AideAssistant, EmailModal } from '../../chat'
 import { useConsultationSessionController } from '../controller/useConsultationSessionController'
@@ -61,7 +61,7 @@ export function ConsultationSessionView() {
         {ctrl.error && <p className="alert-error mb-4">{ctrl.error}</p>}
         {ctrl.notice && <p className="alert-success mb-4">{ctrl.notice}</p>}
         {ctrl.loading && !ctrl.consultation && (
-          <p className="py-12 text-center font-open-sans text-[14px] text-text-muted">{CONSULTATION_TEXT.loadingSession}</p>
+          <div className="py-12"><CardShimmer lines={5} /></div>
         )}
 
         {ctrl.consultation && (
