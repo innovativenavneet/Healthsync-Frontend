@@ -8,6 +8,8 @@ import {
 import type {
   AuthResponse, AuthUser, GoogleLoginPayload, LoginPayload, SignupPayload, UserRole,
 } from '../../../shared/types'
+import { queryClient } from '../../../shared/query'
+import { useTranscriptionSessionStore } from '../../../shared/state'
 import { mergeAuthUser } from '../model/auth.model'
 
 interface AuthContextValue {
@@ -69,6 +71,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
     setVerificationRequired(false)
     setIsAuthModalOpen(false)
+    queryClient.clear()
+    useTranscriptionSessionStore.getState().reset()
   }, [])
 
   useEffect(() => {

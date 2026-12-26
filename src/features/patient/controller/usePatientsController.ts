@@ -1,36 +1,26 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { HOME_TEXT } from '../../../constants'
 import { patientsApi } from '../../../shared/api'
-import type { PatientRecord } from '../../../shared/types'
 import { mapPatientRecordToItem, type PatientItem } from '../model/patient.model'
 
 export function usePatientsController(
   enabled: boolean,
   onError?: (message: string) => void,
 ) {
-  const [livePatients, setLivePatients] = useState<PatientRecord[] | null>(null)
-  const [loading, setLoading] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
-
-  const loadPatients = useCallback(async () => {
-    if (!enabled) {
-      setLivePatients(null)
-      return
-    }
-    setLoading(true)
-    try {
-      const res = await patientsApi.getAll()
-      setLivePatients(res.patients || [])
-    } catch (err) {
-      onError?.(err instanceof Error ? err.message : HOME_TEXT.loadPatientsError)
-    } finally {
-      setLoading(false)
-    }
-  }, [enabled, onError])
-
+  const queryClient = useQueryClient()
+  const query = useQuery({
+    queryKey: ['patients'],
+    queryFn: async () => (await patientsApi.getAll()).patients || [],
+    enabled,
+  })
   useEffect(() => {
-    void loadPatients()
-  }, [loadPatients])
+    if (!query.error) return
+    onError?.(query.error instanceof Error ? query.error.message : HOME_TEXT.loadPatientsError)
+  }, [onError, query.error])
+  const livePatients = enabled ? (query.data ?? null) : null
+  const loadPatients = () => queryClient.invalidateQueries({ queryKey: ['patients'] })
 
   const patientItems = useMemo<PatientItem[]>(() => {
     if (!livePatients || livePatients.length === 0) return []
@@ -52,7 +42,7 @@ export function usePatientsController(
   return {
     livePatients,
     filteredPatients,
-    loading,
+    loading: query.isLoading,
     searchQuery,
     setSearchQuery,
     loadPatients,

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import { APP_TEXT, APPOINTMENT_TEXT, ROUTE_PATHS, TOAST_DURATION_MS } from '../../../constants'
 import { transcribeApi } from '../../../shared/api'
@@ -26,8 +27,6 @@ export function useHomeController() {
   const navigate = useNavigate()
   const auth = useAuth()
   const [notice, setNotice] = useState<string | null>(null)
-  const [pendingReviewsCount, setPendingReviewsCount] = useState<number | null>(null)
-  const [pendingReviewsLoading, setPendingReviewsLoading] = useState(false)
   const [isCreatePatientOpen, setIsCreatePatientOpen] = useState(false)
   const [selectedPatient, setSelectedPatient] = useState<PatientRecord | null>(null)
   const [isEmailOpen, setIsEmailOpen] = useState(false)
@@ -63,22 +62,17 @@ export function useHomeController() {
   const { tasks, toggleTask } = useTasksController(consultations, auth.isPatientRole)
   const upcomingConsultations = useMemo(() => getUpcomingConsultations(consultations, 3), [consultations])
 
-  const loadTranscriptionsCount = useCallback(async () => {
-    if (!auth.isAuthenticated) { setPendingReviewsCount(null); return }
-    setPendingReviewsLoading(true)
-    try {
-      const res = await transcribeApi.getAll()
-      setPendingReviewsCount(countPendingTranscriptions(res.transcriptions || []))
-    } catch {
-      setPendingReviewsCount(null)
-    } finally {
-      setPendingReviewsLoading(false)
-    }
-  }, [auth.isAuthenticated])
-
-  useEffect(() => {
-    void loadTranscriptionsCount()
-  }, [loadTranscriptionsCount])
+  const queryClient = useQueryClient()
+  const transcriptionsQuery = useQuery({
+    queryKey: ['transcriptions'],
+    queryFn: async () => (await transcribeApi.getAll()).transcriptions || [],
+    enabled: auth.isAuthenticated,
+  })
+  const pendingReviewsCount = transcriptionsQuery.data
+    ? countPendingTranscriptions(transcriptionsQuery.data)
+    : null
+  const loadTranscriptionsCount = () =>
+    queryClient.invalidateQueries({ queryKey: ['transcriptions'] })
 
   const requireDoctorOrAdmin = useCallback((action: () => void) => {
     if (!auth.isAuthenticated) {
@@ -132,7 +126,7 @@ export function useHomeController() {
       patientsCtrl.livePatients !== null ? patientsCtrl.livePatients.length : null,
     ),
     pendingReviewsValue: formatMetricValue(pendingReviewsCount),
-    pendingReviewsLoading,
+    pendingReviewsLoading: transcriptionsQuery.isLoading,
     isCreatePatientOpen, setIsCreatePatientOpen,
     selectedPatient, setSelectedPatient,
     isEmailOpen, setIsEmailOpen, emailPatientId,

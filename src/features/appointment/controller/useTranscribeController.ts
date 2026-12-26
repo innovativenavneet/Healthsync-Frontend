@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { APPOINTMENT_TEXT } from '../../../constants'
 import { transcribeApi } from '../../../shared/api'
+import { useTranscriptionSessionStore } from '../../../shared/state'
 import type { TranscriptionRecord } from '../../../shared/types'
 
 export function useTranscribeController(
@@ -8,82 +10,77 @@ export function useTranscribeController(
   initialPatientId?: string | null,
   onTranscribed?: () => void,
 ) {
-  const [transcriptions, setTranscriptions] = useState<TranscriptionRecord[]>([])
   const [selectedDetail, setSelectedDetail] = useState<TranscriptionRecord | null>(null)
-  const [loadingDetail, setLoadingDetail] = useState(false)
-  const [patientId, setPatientId] = useState(initialPatientId || '')
-  const [consultationId, setConsultationId] = useState('')
-  const [audioFile, setAudioFile] = useState<File | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
-
-  const loadTranscriptions = useCallback(async () => {
-    setLoading(true)
-    setError(null)
-    try {
-      const res = await transcribeApi.getAll()
-      setTranscriptions(res.transcriptions || [])
-    } catch (err) {
-      setError(err instanceof Error ? err.message : APPOINTMENT_TEXT.loadTranscriptionsError)
-    } finally {
-      setLoading(false)
-    }
-  }, [])
-
-  const inspectTranscription = useCallback(async (id: string) => {
-    setLoadingDetail(true)
-    setError(null)
-    try {
-      const detail = await transcribeApi.getById(id)
-      setSelectedDetail(detail)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : APPOINTMENT_TEXT.loadTranscriptionsError)
-    } finally {
-      setLoadingDetail(false)
-    }
-  }, [])
+  const queryClient = useQueryClient()
+  const session = useTranscriptionSessionStore()
+  const query = useQuery({
+    queryKey: ['transcriptions'],
+    queryFn: async () => (await transcribeApi.getAll()).transcriptions || [],
+    enabled: open,
+  })
+  const detailMutation = useMutation({ mutationFn: (id: string) => transcribeApi.getById(id) })
+  const uploadMutation = useMutation({
+    mutationFn: () => transcribeApi.uploadAudio(
+      session.audioFile as File,
+      session.patientId || undefined,
+      session.consultationId || undefined,
+    ),
+  })
 
   useEffect(() => {
     if (!open) return
-    setPatientId(initialPatientId || '')
-    setConsultationId('')
+    session.setPatientId(initialPatientId || session.patientId)
+    session.setConsultationId('')
     setSelectedDetail(null)
     setNotice(null)
-    void loadTranscriptions()
-  }, [open, initialPatientId, loadTranscriptions])
+  }, [open, initialPatientId])
 
-  const handleUpload = async (e: FormEvent) => {
-    e.preventDefault()
-    if (!audioFile) {
+  const loadTranscriptions = () => queryClient.invalidateQueries({ queryKey: ['transcriptions'] })
+  const inspectTranscription = async (id: string) => {
+    setError(null)
+    try {
+      setSelectedDetail(await detailMutation.mutateAsync(id))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : APPOINTMENT_TEXT.loadTranscriptionsError)
+    }
+  }
+  const handleUpload = async (event: FormEvent) => {
+    event.preventDefault()
+    if (!session.audioFile) {
       setError(APPOINTMENT_TEXT.selectAudioError)
       return
     }
-    setUploading(true)
     setError(null)
     setNotice(null)
     try {
-      await transcribeApi.uploadAudio(
-        audioFile,
-        patientId || undefined,
-        consultationId || undefined,
-      )
-      setAudioFile(null)
-      setNotice(APPOINTMENT_TEXT.transcribeSuccessNotice)
+      await uploadMutation.mutateAsync()
+      session.setAudioFile(null)
       await loadTranscriptions()
+      setNotice(APPOINTMENT_TEXT.transcribeSuccessNotice)
       onTranscribed?.()
     } catch (err) {
       setError(err instanceof Error ? err.message : APPOINTMENT_TEXT.uploadTranscribeError)
-    } finally {
-      setUploading(false)
     }
   }
 
   return {
-    transcriptions, selectedDetail, loadingDetail, patientId, consultationId,
-    loading, uploading, error, notice,
-    setPatientId, setConsultationId, setAudioFile, setSelectedDetail,
-    loadTranscriptions, inspectTranscription, handleUpload,
+    transcriptions: query.data || [],
+    selectedDetail,
+    loadingDetail: detailMutation.isPending,
+    patientId: session.patientId,
+    consultationId: session.consultationId,
+    loading: query.isLoading,
+    uploading: uploadMutation.isPending,
+    error: error || (query.error instanceof Error ? query.error.message : null),
+    notice,
+    setPatientId: session.setPatientId,
+    setConsultationId: session.setConsultationId,
+    setAudioFile: session.setAudioFile,
+    setSelectedDetail,
+    loadTranscriptions,
+    inspectTranscription,
+    handleUpload,
   }
 }

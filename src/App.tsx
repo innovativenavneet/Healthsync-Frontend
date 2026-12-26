@@ -1,11 +1,14 @@
 import { AuthProvider } from './features/auth'
 import { AppRouter } from './routes'
+import { QueryProvider } from './shared/query'
 
 export function App() {
   return (
-    <AuthProvider>
-      <AppRouter />
-    </AuthProvider>
+    <QueryProvider>
+      <AuthProvider>
+        <AppRouter />
+      </AuthProvider>
+    </QueryProvider>
   )
 }
 

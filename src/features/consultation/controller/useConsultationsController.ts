@@ -1,55 +1,47 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { CONSULTATION_TEXT } from '../../../constants'
 import {
   consultationsApi,
   patientsApi,
   subscribePatientCheckIn,
 } from '../../../shared/api'
-import type { ConsultationRecord, PatientCheckedInEvent } from '../../../shared/types'
+import type { PatientCheckedInEvent } from '../../../shared/types'
 
 export function useConsultationsController(
   enabled: boolean,
   onCheckInEvent?: (event: PatientCheckedInEvent) => void,
 ) {
-  const [consultations, setConsultations] = useState<ConsultationRecord[]>([])
-  const [loading, setLoading] = useState(false)
   const [checkingInId, setCheckingInId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-
-  const loadConsultations = useCallback(async (patientId?: string) => {
-    if (!enabled) return
-    setLoading(true)
-    setError(null)
-    try {
-      const res = await consultationsApi.getAll(patientId)
-      setConsultations(res.consultations || [])
-    } catch (err) {
-      setError(err instanceof Error ? err.message : CONSULTATION_TEXT.loadSessionError)
-    } finally {
-      setLoading(false)
-    }
-  }, [enabled])
-
-  useEffect(() => {
-    if (!enabled) return
-    void loadConsultations()
-  }, [enabled, loadConsultations])
+  const queryClient = useQueryClient()
+  const query = useQuery({
+    queryKey: ['consultations'],
+    queryFn: async () => (await consultationsApi.getAll()).consultations || [],
+    enabled,
+  })
+  const loadConsultations = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: ['consultations'] })
+  }, [queryClient])
 
   useEffect(() => {
     if (!enabled) return
     const sub = subscribePatientCheckIn((event) => {
       onCheckInEvent?.(event)
-      void loadConsultations()
+      void queryClient.invalidateQueries({ queryKey: ['consultations'] })
     })
     return () => sub.disconnect()
-  }, [enabled, loadConsultations, onCheckInEvent])
+  }, [enabled, onCheckInEvent, queryClient])
 
+  const checkInMutation = useMutation({
+    mutationFn: (patientId: string) => patientsApi.checkIn(patientId),
+  })
   const checkInPatient = useCallback(async (patientId: string) => {
     setCheckingInId(patientId)
     setError(null)
     try {
-      const res = await patientsApi.checkIn(patientId)
-      await loadConsultations()
+      const res = await checkInMutation.mutateAsync(patientId)
+      await queryClient.invalidateQueries({ queryKey: ['consultations'] })
       return res.consultation
     } catch (err) {
       setError(err instanceof Error ? err.message : CONSULTATION_TEXT.checkInError)
@@ -57,13 +49,13 @@ export function useConsultationsController(
     } finally {
       setCheckingInId(null)
     }
-  }, [loadConsultations])
+  }, [checkInMutation, queryClient])
 
   return {
-    consultations,
-    loading,
+    consultations: query.data || [],
+    loading: query.isLoading,
     checkingInId,
-    error,
+    error: error || (query.error instanceof Error ? query.error.message : null),
     loadConsultations,
     checkInPatient,
   }
