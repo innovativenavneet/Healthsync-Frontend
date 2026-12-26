@@ -12,6 +12,14 @@ export function formatGreetingName(user: AuthUser | null, role: string | null): 
     : raw
 }
 
+export function getTimeGreeting(date: Date = new Date()): string {
+  const hour = date.getHours()
+  if (hour >= 5 && hour < 12) return HOME_TEXT.greetingMorning
+  if (hour >= 12 && hour < 17) return HOME_TEXT.greetingAfternoon
+  if (hour >= 17 && hour < 21) return HOME_TEXT.greetingEvening
+  return HOME_TEXT.greetingNight
+}
+
 export function formatRoleLabel(role: string | null): string {
   const normalized = (role || '').toLowerCase()
   return normalized

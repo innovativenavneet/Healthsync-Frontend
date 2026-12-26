@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import { APP_TEXT, APPOINTMENT_TEXT, ROUTE_PATHS, TOAST_DURATION_MS } from '../../../constants'
@@ -21,6 +21,7 @@ import {
   formatGreetingName,
   formatMetricValue,
   formatRoleLabel,
+  getTimeGreeting,
 } from '../model/home.model'
 
 export function useHomeController() {
@@ -28,11 +29,18 @@ export function useHomeController() {
   const auth = useAuth()
   const [notice, setNotice] = useState<string | null>(null)
   const [isCreatePatientOpen, setIsCreatePatientOpen] = useState(false)
+  const [isAllPatientsOpen, setIsAllPatientsOpen] = useState(false)
   const [selectedPatient, setSelectedPatient] = useState<PatientRecord | null>(null)
   const [isEmailOpen, setIsEmailOpen] = useState(false)
   const [emailPatientId, setEmailPatientId] = useState<string | null>(null)
   const [isTranscribeOpen, setIsTranscribeOpen] = useState(false)
   const [transcribePatientId, setTranscribePatientId] = useState<string | null>(null)
+  const [greetingText, setGreetingText] = useState(() => getTimeGreeting())
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setGreetingText(getTimeGreeting()), 60_000)
+    return () => window.clearInterval(timer)
+  }, [])
 
   const showNotice = useCallback((message: string) => {
     setNotice(message)
@@ -113,6 +121,7 @@ export function useHomeController() {
     toggleTask,
     notice,
     showNotice,
+    greetingText,
     greetingName: formatGreetingName(auth.user, auth.role),
     roleLabel: formatRoleLabel(auth.role),
     patientsCtrl,
@@ -128,6 +137,7 @@ export function useHomeController() {
     pendingReviewsValue: formatMetricValue(pendingReviewsCount),
     pendingReviewsLoading: transcriptionsQuery.isLoading,
     isCreatePatientOpen, setIsCreatePatientOpen,
+    isAllPatientsOpen, setIsAllPatientsOpen,
     selectedPatient, setSelectedPatient,
     isEmailOpen, setIsEmailOpen, emailPatientId,
     isTranscribeOpen, setIsTranscribeOpen, transcribePatientId,

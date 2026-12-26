@@ -38,7 +38,7 @@ export function HomeView() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="m-0 font-inter text-[22px] leading-normal text-black">
-              <span className="font-normal">{HOME_TEXT.greetingMorning}</span>{' '}
+              <span className="font-normal">{ctrl.greetingText}</span>{' '}
               <span className="font-bold">{ctrl.greetingName}!</span>
             </h1>
           </div>
@@ -80,7 +80,7 @@ export function HomeView() {
             iconHeight={30}
             loading={ctrl.patientsCtrl.loading}
             onClick={() =>
-              ctrl.requireDoctorOrAdmin(() => ctrl.setIsCreatePatientOpen(true))
+              ctrl.requireDoctorOrAdmin(() => ctrl.setIsAllPatientsOpen(true))
             }
           />
           <StatCard
@@ -110,12 +110,11 @@ export function HomeView() {
           </div>
 
           <RecentPatientsCard
-            patients={ctrl.patientsCtrl.filteredPatients}
-            searchQuery={ctrl.patientsCtrl.searchQuery}
+            patients={ctrl.patientsCtrl.livePatients || []}
+            consultations={ctrl.consultations}
             loading={ctrl.patientsCtrl.loading}
-            onSearchChange={ctrl.patientsCtrl.setSearchQuery}
             onViewAll={() =>
-              ctrl.requireDoctorOrAdmin(() => ctrl.setIsCreatePatientOpen(true))
+              ctrl.requireDoctorOrAdmin(() => ctrl.setIsAllPatientsOpen(true))
             }
             onViewDetails={ctrl.handleViewPatientDetails}
           />

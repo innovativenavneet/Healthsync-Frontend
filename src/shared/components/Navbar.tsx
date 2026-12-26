@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import navUnderline from '../../assets/nav-underline.svg'
 import notificationBell from '../../assets/notification-bell.png'
 import onehealthLogo from '../../assets/onehealth-logo.png'
@@ -21,6 +21,8 @@ const NAV_ITEMS = [
 
 export function Navbar({ role, onProfileClick, onNotificationClick }: NavbarProps) {
   const navigate = useNavigate()
+  const location = useLocation()
+  const profileActive = location.pathname === ROUTE_PATHS.profile
   const normalizedRole = (role || '').toLowerCase() as UserRole
 
   const visibleItems = NAV_ITEMS.filter((item) => {
@@ -84,8 +86,9 @@ export function Navbar({ role, onProfileClick, onNotificationClick }: NavbarProp
           <button
             type="button"
             onClick={onProfileClick}
-            className="flex size-[30px] cursor-pointer items-center justify-center overflow-hidden rounded-full border-0 bg-transparent p-0 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className={`flex size-[30px] cursor-pointer items-center justify-center overflow-hidden rounded-full p-0 transition-all hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${profileActive ? 'border-2 border-navy bg-icon-tint shadow-[0_0_0_4px_rgba(22,55,96,0.16)]' : 'border-0 bg-transparent'}`}
             aria-label={APP_TEXT.profileAria}
+            aria-current={profileActive ? 'page' : undefined}
           >
             <img src={profileIcon} alt="" width={30} height={30} />
           </button>

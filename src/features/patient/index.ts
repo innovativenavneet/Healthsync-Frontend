@@ -1,4 +1,5 @@
 export { RecentPatientsCard } from './view/RecentPatientsCard'
+export { AllPatientsModal } from './view/AllPatientsModal'
 export { CreatePatientModal } from './view/CreatePatientModal'
 export { PatientDetailModal } from './view/PatientDetailModal'
 export { MyPatientRecordCard } from './view/MyPatientRecordCard'

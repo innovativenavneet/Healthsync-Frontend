@@ -18,7 +18,6 @@ export function CreatePatientModal({ open, onClose, onCreated }: CreatePatientMo
       open={open}
       onClose={onClose}
       title={PATIENT_TEXT.createModalTitle}
-      subtitle={PATIENT_TEXT.createModalSubtitle}
       maxWidthClass="max-w-[640px]"
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">

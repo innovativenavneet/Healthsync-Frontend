@@ -47,9 +47,6 @@ export function DashboardView() {
             <p className="hs-eyebrow">{DASHBOARD_OVERVIEW_TEXT.eyebrow}</p>
             <h1 className="hs-page-title mt-1">{DASHBOARD_OVERVIEW_TEXT.heading}</h1>
           </div>
-          <button type="button" onClick={() => void ctrl.refreshData()} className="btn-outline-navy">
-            {APP_TEXT.refreshLabel}
-          </button>
         </div>
 
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

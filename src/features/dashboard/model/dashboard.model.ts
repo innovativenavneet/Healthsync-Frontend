@@ -19,11 +19,6 @@ export const DASHBOARD_ACTIONS: DashboardActionCard[] = [
     title: DASHBOARD_TEXT.sendEmailTitle,
     description: DASHBOARD_TEXT.sendEmailDesc,
   },
-  {
-    key: 'transcribe',
-    title: DASHBOARD_TEXT.transcribeTitle,
-    description: DASHBOARD_TEXT.transcribeDesc,
-  },
 ]
 
 export function getWeekBounds(weekOffset = 0): { start: Date; end: Date } {

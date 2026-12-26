@@ -2,7 +2,7 @@ import { HOME_TEXT } from '../../../constants'
 import { ConsultationTranscribeModal } from '../../appointment'
 import { AuthModal } from '../../auth'
 import { EmailModal } from '../../chat'
-import { CreatePatientModal, PatientDetailModal } from '../../patient'
+import { AllPatientsModal, CreatePatientModal, PatientDetailModal } from '../../patient'
 import type { useHomeController } from '../controller/useHomeController'
 
 interface HomeModalsProps {
@@ -27,6 +27,24 @@ export function HomeModals({ ctrl }: HomeModalsProps) {
         onCreated={() => {
           ctrl.showNotice(HOME_TEXT.patientCreatedNotice)
           void ctrl.patientsCtrl.loadPatients()
+        }}
+      />
+
+      <AllPatientsModal
+        open={ctrl.isAllPatientsOpen}
+        patients={ctrl.patientsCtrl.livePatients || []}
+        consultations={ctrl.consultations}
+        onClose={() => ctrl.setIsAllPatientsOpen(false)}
+        onViewDetails={(patient) => {
+          ctrl.setIsAllPatientsOpen(false)
+          ctrl.handleViewPatientDetails({
+            id: patient._id,
+            name: patient.name,
+            age: '',
+            gender: patient.gender || '',
+            condition: '',
+            raw: patient,
+          })
         }}
       />
 

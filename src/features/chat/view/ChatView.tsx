@@ -89,9 +89,6 @@ export function ChatView() {
           <section className="card-surface flex flex-col p-6">
             <div className="mb-4 border-b border-border-light pb-3">
               <h2 className="section-heading">{CHAT_TEXT.emailModalTitle}</h2>
-              <p className="mt-1 mb-0 font-open-sans text-[13px] text-text-muted">
-                {CHAT_TEXT.emailModalSubtitle}
-              </p>
             </div>
 
             {isPatientRole ? (

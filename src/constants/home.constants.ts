@@ -1,5 +1,8 @@
 export const HOME_TEXT = {
   greetingMorning: 'Good Morning,',
+  greetingAfternoon: 'Good Afternoon,',
+  greetingEvening: 'Good Evening,',
+  greetingNight: 'Good evening,',
   roleAriaPrefix: 'Signed in role:',
   startConsultation: 'Start Consultation',
   summaryMetricsAria: 'Summary metrics',
@@ -21,7 +24,6 @@ export const DASHBOARD_TEXT = {
   sendEmailTitle: 'Patient Messaging',
   sendEmailDesc: 'Send appointment reminders and updates to registered patients.',
   transcribeTitle: 'Audio Transcription',
-  transcribeDesc: 'Upload consultation recordings to generate structured notes.',
   serverStatusHeading: 'Backend Health Status',
   overviewHeading: 'Workspace Overview',
   patientsCountLabel: 'Active Patients',

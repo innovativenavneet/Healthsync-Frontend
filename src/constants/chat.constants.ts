@@ -10,7 +10,6 @@ export const CHAT_TEXT = {
   aideDefaultReply:
     'I can help you navigate appointments, patients, consultations, and transcription tools.',
   emailModalTitle: 'Send Email to Patient',
-  emailModalSubtitle: 'GET /api/mail/patients • POST /api/mail',
   recipientLabel: 'Recipient Patient',
   loadingPatientsOption: 'Loading patients...',
   selectPatientOption: 'Select a patient',

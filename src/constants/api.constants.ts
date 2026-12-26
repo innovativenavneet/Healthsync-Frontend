@@ -1,6 +1,3 @@
-export const DEFAULT_API_BASE_URL =
-  'https://healthsync-backend-2qcw.onrender.com'
-
 export const API_PATHS = {
   authSignup: '/api/auth/signup',
   authLogin: '/api/auth/login',

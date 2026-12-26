@@ -23,7 +23,6 @@ export function EmailModal({
       open={open}
       onClose={onClose}
       title={CHAT_TEXT.emailModalTitle}
-      subtitle={CHAT_TEXT.emailModalSubtitle}
     >
       <EmailFormPanel
         patients={ctrl.patients}

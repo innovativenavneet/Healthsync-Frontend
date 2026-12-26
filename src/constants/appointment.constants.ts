@@ -53,7 +53,6 @@ export const APPOINTMENT_TEXT = {
   loadTranscriptionsError: 'Failed to load transcriptions.',
   uploadTranscribeError: 'Failed to transcribe audio.',
   transcribeSuccessNotice: 'Audio uploaded and transcribed.',
-  savedTranscriptionsHeading: 'Saved Transcriptions',
   loadingTranscriptions: 'Loading transcriptions...',
   emptyTranscriptions: 'No transcriptions yet.',
   defaultTranscriptionStatus: 'completed',

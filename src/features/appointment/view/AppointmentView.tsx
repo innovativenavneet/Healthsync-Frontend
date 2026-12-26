@@ -84,9 +84,6 @@ export function AppointmentView() {
                 <button type="button" onClick={() => setIsCreateOpen(true)} className="btn-primary">
                   {APPOINTMENT_TEXT.newPatientButton}
                 </button>
-                <button type="button" onClick={() => setIsTranscribeOpen(true)} className="btn-outline-navy">
-                  {APPOINTMENT_TEXT.savedTranscriptionsHeading}
-                </button>
               </div>
             )}
           </div>
