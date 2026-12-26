@@ -7,7 +7,7 @@ export const API_BASE_URL = String(
   .trim()
   .replace(/\/+$/, '')
 
-const REQUEST_BASE_URL = import.meta.env.DEV ? '' : API_BASE_URL
+const REQUEST_BASE_URL = ''
 
 export class ApiError extends Error {
   status: number
