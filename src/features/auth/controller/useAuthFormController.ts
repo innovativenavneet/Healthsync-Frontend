@@ -56,7 +56,6 @@ export function useAuthFormController(
       setError(PASTED_AUTH_TEXT.googleNoCredential)
       return
     }
-    console.log('[Auth] Google ID token received:', idToken)
     setError(null)
     setSubmitting(true)
     try {

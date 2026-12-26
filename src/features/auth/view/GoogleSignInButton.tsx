@@ -12,6 +12,10 @@ interface GoogleSignInButtonProps {
   onError: (message: string) => void
 }
 
+let initializedClientId = ''
+let activeCredentialHandler: (credential: string) => void = () => undefined
+let activeErrorHandler: (message: string) => void = () => undefined
+
 export function GoogleSignInButton({
   disabled,
   isSignup,
@@ -19,17 +23,15 @@ export function GoogleSignInButton({
   onError,
 }: GoogleSignInButtonProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const onCredentialRef = useRef(onCredential)
-  const onErrorRef = useRef(onError)
-  onCredentialRef.current = onCredential
-  onErrorRef.current = onError
+  activeCredentialHandler = onCredential
+  activeErrorHandler = onError
 
   useEffect(() => {
     const clientId = getGoogleClientId()
     const container = containerRef.current
     if (!container) return
     if (!clientId) {
-      onErrorRef.current(PASTED_AUTH_TEXT.googleMissingClientId)
+      activeErrorHandler(PASTED_AUTH_TEXT.googleMissingClientId)
       return
     }
 
@@ -37,18 +39,21 @@ export function GoogleSignInButton({
     loadGoogleIdentity()
       .then((googleId) => {
         if (cancelled || !containerRef.current) return
-        googleId.initialize({
-          client_id: clientId,
-          callback: (response) => {
-            if (response.credential) {
-              onCredentialRef.current(response.credential)
-            } else {
-              onErrorRef.current(PASTED_AUTH_TEXT.googleNoCredential)
-            }
-          },
-          ux_mode: 'popup',
-          cancel_on_tap_outside: true,
-        })
+        if (initializedClientId !== clientId) {
+          googleId.initialize({
+            client_id: clientId,
+            callback: (response) => {
+              if (response.credential) {
+                activeCredentialHandler(response.credential)
+              } else {
+                activeErrorHandler(PASTED_AUTH_TEXT.googleNoCredential)
+              }
+            },
+            ux_mode: 'popup',
+            cancel_on_tap_outside: true,
+          })
+          initializedClientId = clientId
+        }
         containerRef.current.innerHTML = ''
         const measured = Math.round(containerRef.current.offsetWidth || 380)
         const width = Math.min(400, Math.max(200, measured))
@@ -63,7 +68,7 @@ export function GoogleSignInButton({
         })
       })
       .catch(() => {
-        if (!cancelled) onErrorRef.current(PASTED_AUTH_TEXT.googleScriptError)
+        if (!cancelled) activeErrorHandler(PASTED_AUTH_TEXT.googleScriptError)
       })
 
     return () => {
